@@ -1,0 +1,21 @@
+# ビルド成果物（各PCで作り直す。PC 間でコピーしない）
+build/
+out/
+.vs/
+*.user
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 試験素材の音源（歌声合成ソフトの利用規約への配慮と容量のため、Git に入れない）
+prototype/samples/
+prototype/output/
+*.wav
+*.flac
+*.mp3
+
+# 秘密情報（このプロジェクトでは使わないが念のため）
+.env

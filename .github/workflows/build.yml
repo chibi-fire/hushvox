@@ -1,0 +1,43 @@
+# push のたびに Windows でビルドし、pluginval で検証する（要件 S-07）
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Validate with pluginval
+        shell: pwsh
+        run: |
+          # pluginval は版を固定する（要件 S-06）
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          # pluginval は Windows では画面付きアプリなので、そのまま呼ぶと終了を待たずに戻り、
+          # 失敗しても合格に見えてしまう。Start-Process で終了を待ち、終了コードで判定する
+          $p = Start-Process -FilePath ./pluginval/pluginval.exe -Wait -PassThru -NoNewWindow -ArgumentList @(
+            '--strictness-level', '10', '--validate-in-process', '--output-dir', 'pluginval-logs',
+            '--validate', 'build/HushVox_artefacts/Release/VST3/HushVox.vst3')
+          Get-Content pluginval-logs/*.txt
+          if ($p.ExitCode -ne 0) { Write-Error "pluginval failed: exit $($p.ExitCode)"; exit 1 }
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: HushVox-VST3
+          path: build/HushVox_artefacts/Release/VST3/HushVox.vst3

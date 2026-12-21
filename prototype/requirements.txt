@@ -1,0 +1,5 @@
+# フェーズ2の試作で使うライブラリ。版はインストール後に固定する
+numpy
+scipy
+soundfile
+matplotlib
