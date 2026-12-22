@@ -1,5 +1,19 @@
-# フェーズ2の試作で使うライブラリ。版はインストール後に固定する
-numpy
-scipy
-soundfile
-matplotlib
+# フェーズ2の試作で使うライブラリ。Python 3.12 で入れた版に固定している（2026-12-22、デスクトップPC）
+# 入れ方: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# 直接使うのは numpy / scipy / soundfile / matplotlib。ほかはそれらが使う依存ライブラリ
+cffi==2.1.1
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pycparser==3.12
+pyparsing==3.3.4
+python-dateutil==4.0.0
+scipy==1.18.1
+soundfile==0.14.0
+typing_extensions==4.16.0
+tzdata==2026.6
